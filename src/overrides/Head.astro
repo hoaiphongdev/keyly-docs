@@ -3,6 +3,8 @@ import Default from '@astrojs/starlight/components/Head.astro';
 // Same files fonts.css pulls in, so these preloads hit the hashed URLs the CSS uses
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
+import { copy } from '../components/home/copy';
+import { APP_SCREENSHOT } from '../components/home/screenshot';
 
 // Route ids carry no extension: '' and 'vi' are the homepages, the rest match /og/<id>.png
 const routeId = Astro.locals.starlightRoute.id;
@@ -115,6 +117,8 @@ const webSiteSchema = {
 	"sameAs": ["https://github.com/hoaiphongdev/keyly"]
 };
 
+const screenshotUrl = new URL(APP_SCREENSHOT.src, Astro.site).href;
+
 // Tells search engines and AI answers what Keyly is: a free macOS app, not just a docs site
 const softwareAppSchema = {
 	"@context": "https://schema.org",
@@ -127,7 +131,18 @@ const softwareAppSchema = {
 	"url": Astro.site?.href || "https://keyly-docs.com",
 	"downloadUrl": "https://github.com/hoaiphongdev/keyly",
 	"installUrl": new URL('/getting-started/', Astro.site).href,
-	"image": new URL('/og-home.png', Astro.site).href,
+	// The app icon and a real capture of the app window, so image search has Keyly's own
+	// pictures and stops borrowing a look-alike app's screenshot
+	"image": [new URL('/keyly-logo.png', Astro.site).href, screenshotUrl, new URL('/og-home.png', Astro.site).href],
+	"logo": new URL('/keyly-logo.png', Astro.site).href,
+	"screenshot": {
+		"@type": "ImageObject",
+		"url": screenshotUrl,
+		"contentUrl": screenshotUrl,
+		"width": APP_SCREENSHOT.width,
+		"height": APP_SCREENSHOT.height,
+		"caption": copy[currentLocale === 'vi' ? 'vi' : 'en'].screenshot.alt
+	},
 	"isAccessibleForFree": true,
 	"license": "https://www.gnu.org/licenses/gpl-3.0.html",
 	"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },

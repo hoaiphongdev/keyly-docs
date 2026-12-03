@@ -4,6 +4,10 @@
 export type Lang = 'en' | 'vi';
 
 const en = {
+	screenshot: {
+		alt: "Keyly's shortcuts window on macOS, listing every Google Chrome menu shortcut by category plus a custom Vimium group",
+		caption: 'Keyly on macOS: double-tap ⇪ Caps Lock in Google Chrome to see its 58 menu shortcuts, plus your own Vimium group from a <code>.keyly</code> file.',
+	},
 	features: {
 		caption: 'What you get',
 		items: [
@@ -49,6 +53,10 @@ const en = {
 };
 
 const vi: typeof en = {
+	screenshot: {
+		alt: 'Cửa sổ phím tắt của Keyly trên macOS, liệt kê mọi phím tắt menu của Google Chrome theo nhóm, kèm nhóm Vimium tùy chỉnh',
+		caption: 'Keyly trên macOS: nhấn đúp ⇪ Caps Lock trong Google Chrome để xem 58 phím tắt menu, kèm nhóm Vimium riêng từ file <code>.keyly</code>.',
+	},
 	features: {
 		caption: 'Bạn có gì',
 		items: [

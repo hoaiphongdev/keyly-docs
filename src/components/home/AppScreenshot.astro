@@ -1,0 +1,47 @@
+---
+import { copy, type Lang } from './copy';
+import { APP_SCREENSHOT } from './screenshot';
+
+interface Props {
+	lang: Lang;
+}
+
+const t = copy[Astro.props.lang].screenshot;
+---
+
+{/* A real capture of the app, so search engines and AI answers have a Keyly image to show
+    instead of a look-alike app's. Served from public/ at a stable URL that the
+    SoftwareApplication schema in Head.astro also points to. */}
+<figure class="kh-shot not-content">
+	<img
+		src={APP_SCREENSHOT.src}
+		alt={t.alt}
+		width={APP_SCREENSHOT.width}
+		height={APP_SCREENSHOT.height}
+		loading="lazy"
+		decoding="async"
+	/>
+	<figcaption set:html={t.caption} />
+</figure>
+
+<style>
+	.kh-shot {
+		margin: clamp(2.5rem, 6vw, 4rem) auto 0;
+		max-width: 64rem;
+	}
+	.kh-shot img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border: 1px solid var(--kc-line-strong);
+		border-radius: 0.875rem;
+		box-shadow: 0 1.5rem 4rem -1rem var(--kc-glow);
+	}
+	.kh-shot figcaption {
+		margin-top: 0.875rem;
+		font-size: var(--sl-text-sm);
+		line-height: 1.6;
+		text-align: center;
+		color: var(--kc-muted);
+	}
+</style>
